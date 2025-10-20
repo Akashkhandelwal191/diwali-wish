@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Diwali 🎆</title>
+  <style>
+    :root{
+      --bg1: #2c003e;
+      --bg2: #0b0014;
+      --accent1: #ffcc00;
+      --accent2: #ff66cc;
+      --max-width: 1000px;
+    }
+
+    html,body{
+      height:100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, var(--bg1), var(--bg2));
+      color: #fff;
+      overflow-x: hidden;
+      padding: 20px;
+      display:flex;
+      align-items:center; /* vertical center */
+      justify-content:center; /* horizontal center */
+      text-align:center;
+    }
+
+    /* main wrapper keeps content centered and constrained */
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+      box-sizing:border-box;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      background-clip: text; /* standard property for compatibility */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s ease-in-out infinite alternate;
+      display: none; /* hidden initially */
+      margin: 6px 0 4px; /* tightened vertical margins */
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px var(--accent1); }
+      to { text-shadow: 0 0 25px var(--accent2); }
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      opacity: 0.9;
+      margin: 10px auto;
+    }
+
+    /* Center the button on its own viewport area for mobile-first UX */
+    .hero {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      min-height:36vh; /* reduced vertical space */
+      gap:6px; /* much smaller gap between elements */
+    }
+
+    .video-container {
+      position: relative;
+      width: 90%;
+      max-width: 700px;
+      margin: 6px auto; /* reduced margin to bring it closer to heading */
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255, 204, 0, 0.25);
+      transform: scale(0.98);
+      transition: transform 0.25s ease-in-out, box-shadow 0.25s;
+      display: none; /* hidden initially */
+      background: #000;
+    }
+
+    .video-container:hover {
+      transform: scale(1);
+      box-shadow: 0 0 40px rgba(255, 102, 204, 0.6);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      max-height: 60vh;
+      background: #000;
+    }
+
+    .sparkles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, var(--accent1), transparent);
+      border-radius: 50%;
+      animation: sparkle 4s linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(120vh) scale(1.4); opacity: 0; }
+    }
+
+    .lightup-btn {
+      padding: 14px 28px;
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      border: none;
+      border-radius: 12px;
+      color: #000;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .lightup-btn:focus{
+      outline:3px solid rgba(255,204,0,0.25);
+      transform: translateY(-2px);
+    }
+
+    .lightup-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Responsive tweaks */
+    @media (min-width: 700px){
+      body{padding:40px}
+      .hero{min-height:40vh}
+      h1{font-size:3.6rem}
+      .lightup-btn{font-size:1.6rem}
+    }
+
+    @media (max-width: 420px){
+      .sparkles span{width:8px;height:8px}
+      h1{font-size:2rem}
+      .lightup-btn{padding:12px 20px;font-size:1.1rem}
+      .video-container{max-height:50vh}
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <main class="hero" role="main">
+      <button class="lightup-btn" id="lightUpBtn" aria-label="Light up the Diwali celebration">Light Up 🎆</button>
+
+      <h1 id="happyText" aria-live="polite">💥 Happy Diwali! 💥</h1>
+    </main>
+
+    <div class="video-container" id="videoContainer" aria-hidden="true">
+      <video id="diwaliVideo" preload="auto" playsinline webkit-playsinline poster="poster.jpg" muted>
+        <source src="comedy.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <button id="overlayPlay" class="lightup-btn" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;">Play ▶</button>
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>
+    const lightUpBtn = document.getElementById('lightUpBtn');
+    const videoContainer = document.getElementById('videoContainer');
+    const happyText = document.getElementById('happyText');
+    const vid = document.getElementById('diwaliVideo');
+    const sparklesContainer = document.getElementById('sparkles');
+
+    // Create sparkles (reduced on small screens) and scale sizes/durations
+    const viewport = Math.max(window.innerWidth, window.innerHeight);
+    const maxSparkles = Math.min(30, Math.round(viewport / 20));
+    for (let i = 0; i < maxSparkles; i++) {
+      const span = document.createElement('span');
+      span.style.left = Math.random() * 100 + '%';
+      span.style.top = Math.random() * 5 + '%';
+      const size = Math.max(6, Math.round(Math.random() * Math.min(14, viewport / 100)));
+      span.style.width = size + 'px';
+      span.style.height = size + 'px';
+      span.style.animationDelay = Math.random() * 5 + 's';
+      // Slightly vary duration so they don't all move together
+      span.style.animationDuration = (3 + Math.random() * 3) + 's';
+      span.style.background = `radial-gradient(circle, hsl(${Math.random()*360}, 80%, 60%), transparent)`;
+      sparklesContainer.appendChild(span);
+    }
+
+    lightUpBtn.addEventListener('click', async () => {
+      // Show video container and text
+      videoContainer.style.display = 'block';
+      happyText.style.display = 'block';
+      videoContainer.setAttribute('aria-hidden', 'false');
+      lightUpBtn.style.display = 'none';
+
+      // Try to play video with sound; mobile may require user gesture (we have it)
+      try {
+        vid.muted = false;
+        vid.volume = 1.0;
+        // ensure playsinline for iOS
+        vid.setAttribute('playsinline', '');
+        const playPromise = vid.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(() => {
+            // show overlay play button if play was blocked
+            const overlay = document.getElementById('overlayPlay');
+            if (overlay) overlay.style.display = 'inline-flex';
+          });
+        }
+      } catch (err) {
+        console.log('Play blocked or failed:', err);
+        const overlay = document.getElementById('overlayPlay');
+        if (overlay) overlay.style.display = 'inline-flex';
+      }
+
+      // overlay play button handler
+      const overlayBtn = document.getElementById('overlayPlay');
+      if (overlayBtn) {
+        overlayBtn.addEventListener('click', () => {
+          vid.muted = false;
+          vid.play().catch(e => console.log('Play error:', e));
+          overlayBtn.style.display = 'none';
+        });
+      }
+    });
+
+    // Accessibility: allow Enter/Space to trigger when button focused
+    lightUpBtn.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') lightUpBtn.click();
+    });
+  </script>
+</body>
+</html>
